@@ -1156,7 +1156,7 @@
       bizNumber: '000-00-00000',
       kakaoChannelUrl: '', // 실제 카카오톡 채널 URL로 교체하세요
       googleSheetGvizUrl: 'https://docs.google.com/spreadsheets/d/1llsuIScbqb_rqKyGVlLxN4SAwIf5VYKxZrV-Xqs6fHg/gviz/tq?tqx=out:json&gid=33525254',
-      webhookUrl: '',           // 구글 앱스 스크립트 / 슬랙 / 노션 웹훅 URL (선택)
+      webhookUrl: 'https://script.google.com/macros/s/AKfycbyT9WqSKmJwZqtXitjDvox0UA86UwnQZBxL6pLb8zS1M5oQhqt1nkeQg3lMCSSvR3ZVsA/exec',           // 구글 앱스 스크립트 웹훅 URL
     };
 
     /* -----------------------------------------------------------------------
@@ -2069,7 +2069,8 @@
             await fetch(SITE_CONFIG.webhookUrl, {
               method: 'POST',
               mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
+              redirect: 'follow',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(payload)
             });
           } catch (err) {
@@ -2086,14 +2087,14 @@
             <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-black">✓</div>
             <h3 class="text-xl font-black text-slate-900">무료 1:1 진단 신청이 완료되었습니다!</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              영업시간 기준 빠르게 확인 후 <strong>${phone}</strong>으로 맞춤 코치 매칭 안내 연락을 드리겠습니다.
+              영업시간 기준 빠르게 확인 후 <strong>${escapeHtml(phone)}</strong>으로 맞춤 코치 매칭 안내 연락을 드리겠습니다.
             </p>
             <div class="text-left bg-slate-50 rounded-2xl p-4 text-xs text-slate-700 space-y-1.5">
-              <div><strong>신청자:</strong> ${name}</div>
-              <div><strong>지원 분야:</strong> ${field}</div>
-              <div><strong>지원 기업/직무:</strong> ${target}</div>
-              <div><strong>희망 프로그램:</strong> ${program}</div>
-              <div><strong>면접 예정일:</strong> ${interviewDate}</div>
+              <div><strong>신청자:</strong> ${escapeHtml(name)}</div>
+              <div><strong>지원 분야:</strong> ${escapeHtml(field)}</div>
+              <div><strong>지원 기업/직무:</strong> ${escapeHtml(target)}</div>
+              <div><strong>희망 프로그램:</strong> ${escapeHtml(program)}</div>
+              <div><strong>면접 예정일:</strong> ${escapeHtml(interviewDate)}</div>
             </div>
             <button type="button" onclick="closeModal()" class="w-full py-3.5 rounded-xl bg-brand-blue text-white font-bold text-sm">확인</button>
           </div>
