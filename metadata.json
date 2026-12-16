@@ -1,0 +1,6 @@
+{
+  "name": "면접백서 | 대기업·금융권·공기업 1:1 맞춤 면접 컨설팅",
+  "description": "전·현직 인사담당자 및 면접관 출신 33명의 전담 코치진. 서류 합격 후 마지막 관문을 넘는 면접관의 언어, 면접백서 1:1 맞춤 코칭.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
