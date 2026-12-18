@@ -10,6 +10,8 @@
   <meta property="og:description" content="전·현직 인사담당자 및 면접관 출신 33명의 전담 코치진. 서류 합격 후 마지막 관문을 넘는 면접관의 언어, 면접백서 1:1 맞춤 코칭." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/aistudio/logo_6915f5c4.png" />
+  <link rel="apple-touch-icon" href="/assets/aistudio/logo_6915f5c4.png" />
 
   <!-- Pretendard & Noto Sans KR Webfonts -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -882,7 +884,7 @@
           <div id="formErrorMsg" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-bold"></div>
 
           <button type="submit" id="consultSubmitBtn" class="w-full py-4 rounded-2xl bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold text-base shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5">
-            무료 1:1 진단 신청 완료하기
+            1:1 상담 신청하기
           </button>
         </form>
       </div>
@@ -989,15 +991,15 @@
 
     function initBrandAssets() {
       const navLogoEl = document.getElementById('navLogoIcon');
-      if (navLogoEl) navLogoEl.innerHTML = getBookIconSVG();
+      if (navLogoEl) navLogoEl.innerHTML = `<img src="/assets/aistudio/logo_6915f5c4.png" alt="면접백서" class="w-full h-full object-cover rounded-xl shadow-xs" />`;
       const bookLogoEl = document.getElementById('bookLogoIcon');
-      if (bookLogoEl) bookLogoEl.innerHTML = getBookIconSVG();
+      if (bookLogoEl) bookLogoEl.innerHTML = `<img src="/assets/aistudio/logo_6915f5c4.png" alt="면접백서" class="w-full h-full object-cover rounded-xl shadow-xs" />`;
       const offlineLogoEl = document.getElementById('offlineFullLogo');
       if (offlineLogoEl) offlineLogoEl.innerHTML = getFullStackedLogoHTML(false);
       const footerLogoEl = document.getElementById('footerFullLogo');
       if (footerLogoEl) footerLogoEl.innerHTML = `
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 md:w-10 md:h-10 shrink-0">${getBookIconSVG()}</div>
+          <div class="w-9 h-9 md:w-10 md:h-10 shrink-0"><img src="/assets/aistudio/logo_6915f5c4.png" alt="면접백서" class="w-full h-full object-cover rounded-xl shadow-xs" /></div>
           <div class="flex flex-col">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-lg md:text-xl font-extrabold tracking-tight text-white">면접백서</span>
