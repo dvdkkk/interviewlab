@@ -63,6 +63,10 @@
       background-color: #FFFFFF;
     }
 
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
     h1, h2, h3, h4 {
       letter-spacing: -0.025em;
     }
@@ -223,9 +227,10 @@
         <!-- Center Navigation -->
         <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
           <a href="#results" class="hover:text-white transition-colors">합격실적</a>
+          <a href="#reviews" class="hover:text-white transition-colors">합격후기</a>
           <a href="#coaches" class="hover:text-white transition-colors">코치진</a>
           <a href="#programs" class="hover:text-white transition-colors">커리큘럼</a>
-          <a href="#reviews" class="hover:text-white transition-colors">합격후기</a>
+          <a href="#lecturePortfolio" class="hover:text-white transition-colors">출강포트폴리오</a>
           <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
         </nav>
 
@@ -247,9 +252,10 @@
     <!-- Mobile Drawer Menu -->
     <div id="mobileMenu" class="hidden lg:hidden bg-navy-900/95 backdrop-blur-xl border-t border-white/10 px-4 pt-3 pb-5 space-y-1">
       <a href="#results" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">합격실적</a>
+      <a href="#reviews" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">합격후기</a>
       <a href="#coaches" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">코치진 (33명+)</a>
       <a href="#programs" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">커리큘럼</a>
-      <a href="#reviews" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">합격후기</a>
+      <a href="#lecturePortfolio" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">출강포트폴리오</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">FAQ</a>
       <div class="pt-2">
         <a href="#consult" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-xl bg-brand-blue text-white font-bold">
@@ -324,7 +330,7 @@
       <div class="text-center max-w-2xl mx-auto mb-12 reveal">
         <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-3">100% REAL CERTIFICATION</span>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900">가공 없는 생생한 최종 합격 카톡 인증</h2>
-        <p class="text-sm sm:text-base text-slate-500 mt-2">코칭 직후 수강생들이 직접 보내주신 실제 합격 소식입니다.</p>
+        <p class="text-sm sm:text-base text-slate-500 mt-2">수강생들이 직접 보내주신 실제 합격 소식입니다.</p>
       </div>
 
       <!-- 3-Phone 3D Perspective Stage -->
@@ -573,7 +579,11 @@
           </div>
         </div>
 
-        <div id="reviewGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div id="reviewGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="reviewPagination" class="mt-6 flex items-center justify-center gap-3">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -882,18 +892,14 @@
   <!-- Dark Footer -->
   <footer class="bg-navy-950 text-slate-400 pt-16 pb-24 md:pb-16 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="pb-10 border-b border-white/10">
-        <div class="space-y-4">
-          <div id="footerFullLogo" class="flex items-center gap-3"></div>
-          <p class="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-md">
-            대기업·금융권·공기업 1:1 맞춤형 자소서 + 면접 컨설팅을 제공합니다.
-          </p>
+      <div class="space-y-6">
+        <div id="footerFullLogo" class="flex items-center gap-3"></div>
+        <p class="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-md">
+          대기업·금융권·공기업 1:1 맞춤형 자소서 + 면접 컨설팅을 제공합니다.
+        </p>
+        <div class="pt-4 text-xs text-slate-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-white/10">
+          <span>© 면접백서 x 바로코칭. All rights reserved.</span>
         </div>
-      </div>
-
-      <div class="pt-8 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span>© 면접백서 x 바로코칭. All rights reserved.</span>
-        
       </div>
     </div>
   </footer>
@@ -1285,9 +1291,24 @@
     /* -----------------------------------------------------------------------
      * 3. RENDER FUNCTIONS
      * --------------------------------------------------------------------- */
-    function renderReviewGrid() {
+    const REVIEW_PER_PAGE = 3;
+    let reviewPage = 0;
+    let reviewAutoplayInterval = null;
+
+    function renderReviewGrid(shouldScroll = false) {
       const container = document.getElementById('reviewGrid');
-      container.innerHTML = REVIEW_GRID_DATA.map(item => `
+      const paginationEl = document.getElementById('reviewPagination');
+      if (!container) return;
+
+      const total = REVIEW_GRID_DATA.length;
+      const totalPages = Math.ceil(total / REVIEW_PER_PAGE);
+      if (reviewPage >= totalPages) reviewPage = 0;
+      if (reviewPage < 0) reviewPage = totalPages - 1;
+
+      const start = reviewPage * REVIEW_PER_PAGE;
+      const slice = REVIEW_GRID_DATA.slice(start, start + REVIEW_PER_PAGE);
+
+      container.innerHTML = slice.map(item => `
         <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-blue-300 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -1300,6 +1321,34 @@
           <div class="mt-4 pt-3 border-t border-slate-200/60 text-[11px] text-slate-400 font-medium">최종합격 인증 완료</div>
         </div>
       `).join('');
+
+      if (paginationEl) {
+        const btnBase = 'px-5 py-2.5 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold transition';
+        paginationEl.innerHTML = `
+          <button type="button" onclick="goReviewPage(${reviewPage - 1})" class="${btnBase} bg-white border border-slate-300 hover:border-brand-blue hover:text-brand-blue text-slate-700 shadow-sm" aria-label="이전 후기">‹ 이전</button>
+          <div class="flex items-center gap-1.5 px-3">
+            ${Array.from({ length: totalPages }, (_, i) => `
+              <button type="button" onclick="goReviewPage(${i})" class="h-2.5 rounded-full transition-all ${i === reviewPage ? 'w-6 bg-brand-blue' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}" aria-label="${i + 1}페이지"></button>
+            `).join('')}
+          </div>
+          <button type="button" onclick="goReviewPage(${reviewPage + 1})" class="${btnBase} bg-white border border-slate-300 hover:border-brand-blue hover:text-brand-blue text-slate-700 shadow-sm" aria-label="다음 후기">다음 ›</button>
+        `;
+      }
+    }
+
+    function goReviewPage(page) {
+      const totalPages = Math.ceil(REVIEW_GRID_DATA.length / REVIEW_PER_PAGE);
+      reviewPage = ((page % totalPages) + totalPages) % totalPages;
+      renderReviewGrid(false);
+    }
+
+    function startReviewAutoplay() {
+      if (reviewAutoplayInterval) clearInterval(reviewAutoplayInterval);
+      reviewAutoplayInterval = setInterval(() => {
+        const totalPages = Math.ceil(REVIEW_GRID_DATA.length / REVIEW_PER_PAGE);
+        reviewPage = (reviewPage + 1) % totalPages;
+        renderReviewGrid(false);
+      }, 4000);
     }
 
     function renderMarquee() {
@@ -2067,6 +2116,16 @@
 
       initBrandAssets();
       renderReviewGrid();
+      startReviewAutoplay();
+      const reviewGridEl = document.getElementById('reviewGrid');
+      if (reviewGridEl) {
+        reviewGridEl.addEventListener('mouseenter', () => {
+          if (reviewAutoplayInterval) clearInterval(reviewAutoplayInterval);
+        });
+        reviewGridEl.addEventListener('mouseleave', () => {
+          startReviewAutoplay();
+        });
+      }
       renderMarquee();
       renderLecturePortfolio(false);
       startPortfolioAutoplay();
